@@ -108,7 +108,13 @@ export function Playlist(): React.JSX.Element | null {
           <button
             type="button"
             className="track-clear"
-            onClick={clearTracks}
+            onClick={
+              () => {
+                if (!locked && confirm('Are you sure you want to clear all tracks from the playlist?')) {
+                  clearTracks()
+                }
+              }
+            }
             disabled={locked}
           >
             Clear all
@@ -243,8 +249,10 @@ export function Playlist(): React.JSX.Element | null {
                     aria-label={`Remove ${track.title || track.name}`}
                     disabled={locked}
                     onClick={(event) => {
-                      event.stopPropagation()
-                      removeTrack(track.id)
+                      if (!locked && confirm(`Are you sure you want to remove ${track.title || track.name} from the playlist?`)) {
+                        event.stopPropagation()
+                        removeTrack(track.id)
+                      }
                     }}
                   >
                     ×
